@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبار شوشو لمودي 💖</title>
+  <style>
+    :root {
+      --primary: #d81b60;
+      --primary-light: #fce4ec;
+      --primary-dark: #ad1457;
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #fdf2f8 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #3e2723;
+      --text-muted: #6d4c41;
+      --success: #2e7d32;
+      --success-bg: #e8f5e9;
+      --error: #c62828;
+      --error-bg: #ffebee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -30px;
+      font-size: 18px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 32px rgba(216, 27, 96, 0.14);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    h1 {
+      font-size: 24px;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #ec407a, #d81b60);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(216, 27, 96, 0.25);
+      transition: transform 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+      margin-top: 12px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #f8bbd0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f06292, #d81b60);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.55;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #fff;
+      border: 2px solid #f48fb1;
+      border-radius: 15px;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      line-height: 1.4;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .feedback {
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .feedback.no {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+      border: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto 20px;
+    }
+
+    .score-num {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .score-total {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .result-msg {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      line-height: 1.65;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3e2723;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      top: -15px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 50;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0.7;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="container">
+    <div class="screen active" id="startScreen">
+      <div style="font-size: 48px; margin-bottom: 10px;">💖</div>
+      <h1>اختبار شوشو لمودي</h1>
+      <p class="subtitle">
+        10 أسئلة عن شخصية شوشو، بتحب إيه وبتكره إيه.<br>
+        جاهز تثبت إنك عارفها كويس؟ 😉
+      </p>
+      <button class="btn" id="startBtn" type="button">يلا نبدأ 🚀</button>
+    </div>
+
+    <div class="screen" id="quizScreen">
+      <div class="progress-wrap">
+        <div class="progress-text">
+          <span id="qCounter">سؤال 1 من 10</span>
+          <span id="scoreTracker">الصح: 0</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <button class="btn" id="nextBtn" type="button" style="display: none;">السؤال اللي بعده ⬅️</button>
+    </div>
+
+    <div class="screen" id="resultScreen">
+      <div style="font-size: 44px; margin-bottom: 6px;" id="resultEmoji">🎉</div>
+      <h1 id="resultTitle">النتيجة يا مودي!</h1>
+      <div class="score-circle">
+        <span class="score-num" id="finalScore">0</span>
+        <span class="score-total">من 10</span>
+      </div>
+      <p class="result-msg" id="resultMsg"></p>
+      <button class="btn" id="copyBtn" type="button">نسخ النتيجة وإرسالها لشوشو 💌</button>
+      <button class="btn btn-secondary" id="restartBtn" type="button">إعادة الاختبار 🔄</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم نسخ النتيجة! ابعتها لشوشو 💖</div>
+
+  <script>
+    const questions = [
+      {
+        q: "لو شوشو بتقيّم نفسها في خفة الظل، هتدي لنفسها كام من 10؟",
+        options: ["7 من 10", "8 من 10", "9 من 10", "10 من 10"],
+        answer: 3,
+        okMsg: "شاطر يا مودي! أكيد 10 من 10 وبدون نقاش 😂💖",
+        noMsg: "لأ يا مودي، شوشو مدية لنفسها 10 من 10 في خفة الظل!"
+      },
+      {
+        q: "بتقيّم نفسها كام من 10 في اللين والرفق؟",
+        options: ["6 من 10", "8 من 10", "10 من 10", "5 من 10"],
+        answer: 2,
+        okMsg: "شاطر يا مودي! قلبها أبيض وطيبة جداً 10 من 10 🤍",
+        noMsg: "لأ يا مودي، في اللين والرفق هي 10 من 10!"
+      },
+      {
+        q: "بتحب إيه أكتر في يومها وراحتها؟",
+        options: ["الخروج الكتير والزحمة", "الدلال والراحة والروقان", "الشغل المفتوح بدون نظام", "الضغط والمفاجآت"],
+        answer: 1,
+        okMsg: "شاطر يا مودي! فاهم دماغها صح، بتحب الدلال والراحة 😌✨",
+        noMsg: "ركز يا مودي، شوشو بتحب الدلال والراحة والروقان!"
+      },
+      {
+        q: "إيه نوع المهام أو الشغل اللي بتفضله؟",
+        options: ["التصميم الفني المفتوح بدون خطوات", "المهام العملية والواضحة والمنظمة", "الشغل العشوائي في آخر لحظة", "إنها تعتمد على الحظ"],
+        answer: 1,
+        okMsg: "شاطر يا مودي! بتحب الوضوح والترتيب في كل حاجة 👌",
+        noMsg: "لأ يا مودي، هي بتفضل المهام العملية والواضحة والمنظمة."
+      },
+      {
+        q: "إيه اللي بتحب تحافظ عليه في المسلسلات؟",
+        options: ["الأكشن الأجنبي العنيف", "المسلسلات المصرية الكلاسيكية القديمة", "أفلام الرعب", "البرامج السياسية"],
+        answer: 1,
+        okMsg: "شاطر يا مودي! عاشقين الدراما الكلاسيكية الحلوة 📺✨",
+        noMsg: "لأ يا مودي، شوشو بتحب المسلسلات المصرية الكلاسيكية!"
+      },
+      {
+        q: "إيه نوع الألعاب اللي بتنبسط بيها في المكالمات معاكم؟",
+        options: ["ألعاب حروب", "ألعاب أسئلة زي «مين فينا؟» و«لو خيروك»", "مسابقات رياضيات", "ألعاب صمت"],
+        answer: 1,
+        okMsg: "شاطر يا مودي! أحلى قعدات معاك في «مين فينا؟» و«لو خيروك» 💬💖",
+        noMsg: "لأ يا مودي، هي بتحب ألعاب الأسئلة زي «مين فينا؟» و«لو خيروك»!"
+      },
+      {
+        q: "لو شوشو بتتضايق من حاجة في الكلام، إيه أكتر جملة ممكن تستخدمها عشان تاخد نفسها؟",
+        options: ["أنا همشي", "Give me my personal space", "مش هتكلم تاني", "انسي الموضوع"],
+        answer: 1,
+        okMsg: "شاطر يا مودي! حافظ لزماتها الإنجليزية كمان 👏",
+        noMsg: "لأ يا مودي، بتحب تقول: Give me my personal space!"
+      },
+      {
+        q: "لو شوشو بتقيّم نفسها في «الإيجابية»، هتدي لنفسها كام من 10؟",
+        options: ["5 من 10", "7 من 10", "9 من 10", "10 من 10"],
+        answer: 2,
+        okMsg: "شاطر يا مودي! إجابتك صح، 9 من 10 🌟",
+        noMsg: "لأ يا مودي، شوشو مدية لنفسها 9 من 10 في الإيجابية!"
+      },
+      {
+        q: "إيه أكتر نوع أغاني بتحبه وتختاره للفيديوهات والرسايل؟",
+        options: ["أغاني صاخبة وعالية", "أغاني عربية رومانسية وهادية", "راب سريع", "موسيقى روك"],
+        answer: 1,
+        okMsg: "شاطر يا مودي! ذوقها رقيق وهادي زيكم 💖🎶",
+        noMsg: "لأ يا مودي، بتحب الأغاني العربية الرومانسية والهادية!"
+      },
+      {
+        q: "شوشو بتحب تتحمل مسؤولية كل حاجة بالشكليات والمظاهر ولا بالبساطة والود؟",
+        options: ["الشكليات والمظاهر أهم حاجة", "البساطة والود والاهتمام الحقيقي", "الرسميات الكتيرة", "المظاهر قدام الناس"],
+        answer: 1,
+        okMsg: "شاطر يا مودي! فعلاً البساطة والود والاهتمام الحقيقي عندها بالدنيا كلها 🤍",
+        noMsg: "لأ يا مودي، شوشو بتكره الشكليات وبتحب البساطة والود!"
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const startBtn = document.getElementById("startBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const qCounter = document.getElementById("qCounter");
+    const scoreTracker = document.getElementById("scoreTracker");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const finalScore = document.getElementById("finalScore");
+    const resultMsg = document.getElementById("resultMsg");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultEmoji = document.getElementById("resultEmoji");
+    const toast = document.getElementById("toast");
+
+    const heartsBg = document.getElementById("heartsBg");
+    const heartSymbols = ["💖", "💕", "🤍", "✨"];
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement("span");
+      span.className = "heart-float";
+      span.textContent = heartSymbols[i % heartSymbols.length];
+      span.style.left = Math.random() * 96 + "%";
+      span.style.animationDuration = (7 + Math.random() * 6) + "s";
+      span.style.animationDelay = (Math.random() * 5) + "s";
+      span.style.fontSize = (14 + Math.random() * 12) + "px";
+      heartsBg.appendChild(span);
+    }
+
+    function showScreen(screen) {
+      startScreen.classList.remove("active");
+      quizScreen.classList.remove("active");
+      resultScreen.classList.remove("active");
+      screen.classList.add("active");
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const item = questions[currentIndex];
+      qCounter.textContent = `سؤال ${currentIndex + 1} من ${questions.length}`;
+      scoreTracker.textContent = `الصح: ${score}`;
+      progressFill.style.width = `${(currentIndex / questions.length) * 100}%`;
+      questionText.textContent = item.q;
+      optionsContainer.innerHTML = "";
+      feedbackBox.className = "feedback";
+      feedbackBox.textContent = "";
+      nextBtn.style.display = "none";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => selectAnswer(idx, btn));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(idx, clickedBtn) {
+      if (answered) return;
+      answered = true;
+      const item = questions[currentIndex];
+      const buttons = optionsContainer.querySelectorAll(".option-btn");
+
+      buttons.forEach(b => b.disabled = true);
+
+      if (idx === item.answer) {
+        score++;
+        clickedBtn.classList.add("correct");
+        feedbackBox.textContent = item.okMsg;
+        feedbackBox.className = "feedback show ok";
+      } else {
+        clickedBtn.classList.add("wrong");
+        buttons[item.answer].classList.add("correct");
+        feedbackBox.textContent = item.noMsg;
+        feedbackBox.className = "feedback show no";
+      }
+
+      scoreTracker.textContent = `الصح: ${score}`;
+      progressFill.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = (currentIndex === questions.length - 1) ? "شوف النتيجة 🎉" : "السؤال اللي بعده ⬅️";
+    }
+
+    function launchConfetti() {
+      const colors = ["#ec407a", "#f48fb1", "#ffd54f", "#81c784", "#ba68c8", "#ff8a65"];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = (2 + Math.random() * 2.2) + "s";
+        piece.style.animationDelay = (Math.random() * 0.6) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4800);
+      }
+    }
+
+    function showResult() {
+      showScreen(resultScreen);
+      finalScore.textContent = score;
+
+      if (score >= 9) {
+        resultEmoji.textContent = "🏆💖";
+        resultTitle.textContent = "شاطر يا مودي!";
+        resultMsg.textContent = "ما شاء الله عليك! حافظ شوشو وبتفهم تفاصيلها أكتر من أي حد. ربنا يخليكم لبعض دايماً 🤍✨";
+        launchConfetti();
+      } else if (score >= 7) {
+        resultEmoji.textContent = "🥰🎉";
+        resultTitle.textContent = "شاطر يا مودي!";
+        resultMsg.textContent = "نتيجة حلوة جداً! باين إنك بتاخد بالك من شخصيتها وتفاصيلها، وبشوية تركيز هتجيب 10 من 10 💖";
+        launchConfetti();
+      } else {
+        resultEmoji.textContent = "😉💕";
+        resultTitle.textContent = "ولا يهمك يا مودي!";
+        resultMsg.textContent = "محاولة لطيفة، لسه قدامك فرصة تعرف تفاصيل شوشو أكتر وتفاجئها المرة الجاية!";
+      }
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function copyResult() {
+      const text = `يا شوشو! حليت اختبارك وجبت ${score} من 10 💖
+إيه رأيك في النتيجة؟ 😉`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast("تم نسخ النتيجة! ابعتها لشوشو 💖"))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("تم نسخ النتيجة! ابعتها لشوشو 💖");
+      } catch (e) {
+        showToast(`النتيجة: ${score} من 10 💖`);
+      }
+      ta.remove();
+    }
+
+    startBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      showScreen(quizScreen);
+      loadQuestion();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    copyBtn.addEventListener("click", copyResult);
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      showScreen(quizScreen);
+      loadQuestion();
+    });
+  </script>
+</body>
+</html>
